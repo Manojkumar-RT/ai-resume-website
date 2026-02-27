@@ -1,0 +1,8 @@
+flask
+pandas
+pdfplumber
+spacy
+sentence-transformers
+scikit-learn
+gunicorn
+werkzeug

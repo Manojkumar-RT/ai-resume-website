@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Candidate Ranking</title>
+
+    ```
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f6fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background: #1f4e79;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.15);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        .name {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .email {
+            color: gray;
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 26px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .green {
+            background: #c8f7c5;
+            color: #1b5e20;
+        }
+
+        .orange {
+            background: #ffe0b2;
+            color: #e65100;
+        }
+
+        .red {
+            background: #ffcdd2;
+            color: #b71c1c;
+        }
+
+        .top {
+            border: 3px solid gold;
+        }
+
+        .badge {
+            color: gold;
+            font-weight: bold;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin: 40px;
+            font-size: 18px;
+        }
+    </style>
+    ```
+
+</head>
+
+<body>
+
+    <h1>AI Resume Screening Dashboard</h1>
+
+    <div class="container">
+
+        {% for c in candidates %}
+
+        ```
+        {% set score = c["Match %"] %}
+
+        {% if score >= 75 %}
+        {% set color = "green" %}
+        {% elif score >= 50 %}
+        {% set color = "orange" %}
+        {% else %}
+        {% set color = "red" %}
+        {% endif %}
+
+        <div class="card {% if loop.index0 == 0 %}top{% endif %}">
+            {% if loop.index0 == 0 %}
+            <div class="badge">⭐ Top Candidate</div>
+            {% endif %}
+
+            <div class="name">{{ c["Name"] }}</div>
+            <div class="email">{{ c["Email"] }}</div>
+
+            <div class="score {{ color }}">
+                {{ c["Match %"] }} %
+            </div>
+        </div>
+        ```
+
+        {% endfor %}
+
+    </div>
+
+    <a class="back" href="/">⬅ Upload More Resumes</a>
+
+</body>
+
+</html>
